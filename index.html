@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Ti 💗</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: 'Segoe UI', sans-serif;
+        background: linear-gradient(135deg, #ffc0cb, #ff6fa5);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        color: white;
+        text-align: center;
+        overflow: hidden;
+    }
+
+    .card {
+        background: rgba(255, 255, 255, 0.2);
+        backdrop-filter: blur(15px);
+        padding: 40px;
+        border-radius: 25px;
+        width: 90%;
+        max-width: 500px;
+        box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        animation: fadeIn 1.5s ease;
+    }
+
+    h1 {
+        font-size: 2.5rem;
+        margin-bottom: 10px;
+    }
+
+    p {
+        font-size: 1.2rem;
+        margin: 20px 0;
+    }
+
+    button {
+        background: white;
+        color: #ff4d88;
+        border: none;
+        padding: 12px 25px;
+        border-radius: 30px;
+        font-size: 1rem;
+        cursor: pointer;
+        transition: 0.3s ease;
+    }
+
+    button:hover {
+        transform: scale(1.08);
+        background: #ffe6f0;
+    }
+
+    .hidden-message {
+        margin-top: 20px;
+        opacity: 0;
+        transition: opacity 0.8s ease;
+    }
+
+    .show {
+        opacity: 1;
+    }
+
+    .heart {
+        position: absolute;
+        color: rgba(255,255,255,0.6);
+        font-size: 20px;
+        animation: floatUp 6s linear infinite;
+    }
+
+    @keyframes fadeIn {
+        from {opacity: 0; transform: translateY(20px);}
+        to {opacity: 1; transform: translateY(0);}
+    }
+
+    @keyframes floatUp {
+        from {transform: translateY(100vh);}
+        to {transform: translateY(-10vh);}
+    }
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h1>💗Para vos tan mal que tratas 💗</h1>
+    <p>
+        Aveces cuando veo tus fotos cada vez te deseo mas, mamasota    </p>
+
+    <button onclick="showLove()">Presiona y pillas el mensaje señorita kelly</button>
+
+    <div id="loveMessage" class="hidden-message">
+        <p>
+           Ojala volver a verte y sentirte, es mucho pedir pero seria bueno verte de nuevo        </p>
+    </div>
+</div>
+
+<script>
+    function showLove() {
+        document.getElementById("loveMessage").classList.add("show");
+    }
+
+    // Corazones flotando suavemente
+    setInterval(() => {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "❤";
+        heart.style.left = Math.random() * window.innerWidth + "px";
+        heart.style.fontSize = Math.random() * 20 + 15 + "px";
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 6000);
+    }, 800);
+</script>
+
+</body>
+</html>
